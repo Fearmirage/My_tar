@@ -7,6 +7,9 @@
 #include <unistd.h> // for read, ...
 #include <stdlib.h> // for malloc, free
 
+#include "../include/utils.h"
+#include "../include/my_tar.h"
+
 // < Debug functions
 void printf_all_inputs(int len,char** arr){
     printf(">%d INPUT(S): {",len);
@@ -66,13 +69,6 @@ char* my_tar_get_options(int raw_input_len, char** raw_input){
 }
 
 // <
-int my_strlen(char* string){
-    char* pointer = string;
-    while(*pointer != 0){
-        pointer++;
-    }
-    return pointer-string;
-}
 
 char* my_concat(char* string1, char* string2){
     int concat_len = my_strlen(string1) + my_strlen(string2) + 1;
@@ -261,13 +257,6 @@ int my_tar(int input_len, char** input){
 
         index_paths++;
     }
-
-    return 0;
-}
-
-int main(int argc, char** argv){
-
-    my_tar(argc-1,argv);
 
     return 0;
 }
