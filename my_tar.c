@@ -114,12 +114,12 @@ char* get_listxattr(char* path){
     return buffer;
 }
 
-int getallxattr(char* path, char* key, ssize_t list_len){
+int getallxattr(char* path, char* key, ssize_t list_len){ //!\ doesn't work as expected
     ssize_t vallen, keylen;
     char* val;
     while (list_len > 0) {
         //Output attribute key.
-        printf(">%s: ", key);
+        printf(">%s: \n", key);
 
         //Determine length of the value.
         vallen = getxattr(path, key, NULL, 0, 0, 0);
@@ -136,7 +136,7 @@ int getallxattr(char* path, char* key, ssize_t list_len){
             if (vallen != -1) {
                 //Output attribute value.
                 val[vallen] = 0;
-                printf("%s", val);
+                printf("(>val: %s)\n", val);
             }
 
             free(val);
@@ -216,9 +216,12 @@ int my_tar(int input_len, char** input){
         printf(">file_thing = %d\n",file_thing);
 
         // > get attributes
+        /*
         char* list = get_listxattr(file_path);
         printf(">list = %s\n",list);
         getallxattr(file_path,list,my_strlen(list));
+        free(list);
+        */
 
         // > group informations into header
         //UStar tar header format following https://en.wikipedia.org/wiki/Tar_(computing))
@@ -242,7 +245,7 @@ int my_tar(int input_len, char** input){
         345	            155	        Filename prefix
         */
         char* my_tar_file_header = malloc(400);
-        free(list);
+        *my_tar_file_header = '\0';
 
         // > read file
         char file_contents_buffer[file_size];
