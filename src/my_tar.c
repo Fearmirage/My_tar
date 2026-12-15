@@ -220,26 +220,6 @@ int my_tar(int input_len, char** input){
         */
 
         // > group informations into header
-        //UStar tar header format following https://en.wikipedia.org/wiki/Tar_(computing))
-        /*
-        Field offset	Field size	Field
-        0	            100	        File path and name
-        100	            8	        File mode (octal)
-        108	            8	        Owner's numeric user ID (octal)
-        116	            8	        Group's numeric user ID (octal)
-        124	            12	        File size in bytes (octal)
-        136	            12	        Last modification time in numeric Unix time format (octal)
-        148	            8	        Checksum for header record
-        156	            1	        Type flag
-        157	            100	        (Same field as in the old format)
-        257	            6	        UStar indicator, "ustar", then NUL
-        263	            2	        UStar version, "00"
-        265	            32	        Owner user name
-        297	            32	        Owner group name
-        329	            8	        Device major number
-        337	            8	        Device minor number
-        345	            155	        Filename prefix
-        */
         char* my_tar_file_header = malloc(400);
         *my_tar_file_header = '\0';
 
