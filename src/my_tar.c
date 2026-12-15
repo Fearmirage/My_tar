@@ -1,5 +1,3 @@
-#include <stdio.h> // TEMPORARY, FOR PRINTF (printf is not authorized... :( ), will have to be replaced with write()
-
 #include <sys/stat.h> // for stat
 #include <sys/xattr.h> // for listxattr, getxattr
 #include <dirent.h> // for opendir, readdir, closedir
@@ -7,21 +5,9 @@
 #include <unistd.h> // for read, ...
 #include <stdlib.h> // for malloc, free
 
+#include "../include/debug.h" // Temporary!
 #include "../include/utils.h"
 #include "../include/my_tar.h"
-
-// < Debug functions
-void printf_all_inputs(int len,char** arr){
-    printf(">%d INPUT(S): {",len);
-    for (int i = 1 ;i <= len; i++) {
-        printf("%s",arr[i]);
-        if(i != len){
-            printf(",");
-        }
-    }
-    printf("}\n");
-    return;
-}
 
 // < Options related
 int my_tar_option_is_supported(char c){

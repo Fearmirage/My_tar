@@ -1,5 +1,5 @@
 TARGET = my_tar
-OBJ = src/main.c src/my_tar.c src/utils.c
+OBJ = src/main.c src/my_tar.c src/utils.c src/debug.c
 CFLAGS = -Wall -Wextra -Werror -g3 -fsanitize=address -fno-omit-frame-pointer
 
  all : $(TARGET)
